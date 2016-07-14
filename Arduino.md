@@ -43,6 +43,7 @@ The config file is fairly simple. In here we save the configuration needed for c
 In this project the `aws_iot_config.h` has been replaced by `aws_iot_config.example.h`, when you have replaced your credentials in `aws_iot_config.example.h`, it should be renamed to `aws_iot_config.h`.
 
 These are the settings we need to adjust so it matches our own settings.
+
     //===============================================================
     #define AWS_IOT_MQTT_HOST "<CUSTOMER ENDPOINT HERE>"            // your endpoint
     #define AWS_IOT_MQTT_PORT 8883                                  // your port
@@ -51,7 +52,7 @@ These are the settings we need to adjust so it matches our own settings.
     #define AWS_IOT_ROOT_CA_FILENAME "aws-iot-rootCA.crt"           // your root-CA filename
     #define AWS_IOT_CERTIFICATE_FILENAME "cert.pem"                 // your certificate filename
     #define AWS_IOT_PRIVATE_KEY_FILENAME "privkey.pem"              // your private key filename
-//===============================================================
+    //===============================================================
 
 They are really self explanatory, so there is no need to tell what the different variables are. <br>
 When you press the `connect a device` button on Amazon IoT when you have selected a Thing, there will be a step by step guide and when you are done with the guide it will give you an copy/paste text to put into the config file.
