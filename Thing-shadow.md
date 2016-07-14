@@ -6,7 +6,7 @@ _read more at: [Amazon docs](http://docs.aws.amazon.com/iot/latest/developerguid
 ***
 
 ##How it works
-The way thing shadow works is by saving some data in the Amazon cloud. but the data has to be formatted as a JSON object. (read more about the format [here](http://docs.aws.amazon.com/iot/latest/developerguide/iot-thing-shadows.html))
+The way thing shadow works is by saving some data in the Amazon cloud. but the data has to be formatted as a JSON object. (read more about the format [here](https://github.com/uruloke/Automatica/wiki/Thing-shadow#json-format))
 
 
 ##JSON format
