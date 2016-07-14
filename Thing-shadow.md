@@ -12,6 +12,11 @@ When using the thing shadow there are multiple topics which are updated automati
 
 The different topics are:
 
+* $aws/things/myLightBulb/shadow/update/accepted
+* $aws/things/myLightBulb/shadow/update/rejected
+* $aws/things/myLightBulb/shadow/update/delta
+* $aws/things/myLightBulb/shadow/get/accepted
+* $aws/things/myLightBulb/shadow/get/rejected
 
 ##JSON format
 
