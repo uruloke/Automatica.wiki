@@ -9,8 +9,8 @@ This is a simple schematic for how the setup looks like. The schematic are made 
 
 The components which have been used are 
 * Arduino Yún
-* Light sensor (Only tested with Groove Light sensor v1.1)
-* PIR sensor (Only tested with PIR Motion Sensor (JST))
+* Light sensor ([Only tested with Groove Light sensor v1.1](http://www.seeedstudio.com/wiki/Grove_-_Light_Sensor))
+* PIR sensor ([Only tested with PIR Motion Sensor (JST)](https://www.sparkfun.com/products/13285))
 * Relay single port
 
 Please be aware that your sensors might connect differently! <br>
