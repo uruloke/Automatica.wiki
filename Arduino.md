@@ -206,4 +206,6 @@ The second line calculates the average light. It does this by simply using the t
 
     int motionDetected = motionDetectionTemp >= MOTION_DETECT_MIN; //Check if MOTION_DETECT_MIN is met.
     lightSensorTemp /= SEND_DATA_TIMER; //Calculates the average light over the given SEND_DATA_Timer time.
-
+<br>
+<br>
+bla bla
