@@ -20,3 +20,4 @@ The different topics are:
 
 ##JSON format
 
+##Shadow delta
