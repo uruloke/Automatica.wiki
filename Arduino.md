@@ -174,3 +174,11 @@ The next part of the code is used to connect to the thing shadow. It reads the d
 The delta callback function is executed each time there is an update to the [thing shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). <br>
 In this function is will read if the delta says the [desired](https://github.com/uruloke/Automatica/wiki/Thing-shadow#desired) value is not fulfilled for the relay. If the desired value is incorrect, then it will turn on/off the relay and send the new value of the relay to the [reported object](https://github.com/uruloke/Automatica/wiki/Thing-shadow#reported) of the shadow.
 
+
+#### Loop function
+The loop is separated in two parts. The part which runs on each loop and the part which runs when [`SEND_DATA_TIMER`](#device-pin-and-configurations) is reached.
+
+* Sensor reading
+* Data sending
+
+#####
