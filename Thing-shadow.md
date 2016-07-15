@@ -20,4 +20,8 @@ The different topics are:
 
 ##JSON format
 
+###Reported
+###Desired
+
+
 ##Shadow delta
