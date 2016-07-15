@@ -37,12 +37,12 @@ In the code for the project we have two files.
 
 The first file is where all the magic happens and the second file is just a configuration file.
 
-### aws_iot_config.h
+### [aws_iot_config.h](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/aws_iot_config.example.h)
 The config file is fairly simple. In here we save the configuration needed for connecting to Amazon. (learn more [here](https://github.com/aws/aws-iot-device-sdk-arduino-yun/blob/master/README.md))
 
 In this project the `aws_iot_config.h` has been replaced by `aws_iot_config.example.h`, when you have replaced your credentials in `aws_iot_config.example.h`, it should be renamed to `aws_iot_config.h`.
 
-These are the settings we need to adjust so it matches our own settings.
+These are the settings we need to adjust so it matches our own settings. can also be found [here](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/aws_iot_config.example.h#L20-L29)
 
     //===============================================================
     #define AWS_IOT_MQTT_HOST "<CUSTOMER ENDPOINT HERE>"            // your endpoint
