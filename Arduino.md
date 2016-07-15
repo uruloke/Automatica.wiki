@@ -58,4 +58,46 @@ They are really self explanatory, so there is no need to tell what the different
 When you press the `connect a device` button on Amazon IoT when you have selected a Thing, there will be a step by step guide and when you are done with the guide it will give you an copy/paste text to put into the config file.
 
 ### Automatica.ino
+This is the file where all the code for the Arduino sketch (when saying sketch it refers to the Arduino code as whole) is. This code is sending the data to Amazon IoT and read the data from the sensors connected to the Arduino. <br>
+You can find the whole source code [here](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino). <br>
 
+There will be a walkthrough through the whole code of the sketch.
+
+#### Required files
+The sketch needs 3 files for working, these 3 files are
+
+    #include <aws_iot_mqtt.h>
+    #include "aws_iot_config.h"
+    #include <ArduinoJson.h>
+
+* `aws_iot_mqtt.h`
+    * The first file `aws_iot_mqtt.h` is the Amazon IoT library which you can download from [here](https://github.com/aws/aws-iot-device-sdk-arduino-yun/blob/master/README.md).
+* `aws_iot_config.h`
+    * The second file `aws_iot_config.h` is the config file which we covered [before](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#aws_iot_configh).
+* `ArduinoJson.h`
+    * The third file `ArduinoJson.h` is the JSON library needed to create the data format required by the [thing shadow](https://github.com/uruloke/Automatica/wiki/Thing-shadow).
+
+#### Device pin and configurations
+In the start of the sketch we have a list of variables which can be configured so it matches how your setup is.
+
+    const int MOTION_PIN = 2;
+    const int LIGHTSENSOR_PIN = A0;
+    const int RELAY_PIN = 3; 
+    const int DELAY = 50;
+    int SEND_DATA_TIMER = 1000;
+    int MOTION_DETECT_MIN = 10;
+
+They have all been set with a default value, but this might need to be changed so it matches your setup.
+
+* `MOTION_PIN`
+    * This is the data pin for the motion sensor. It can use an digital port as it measures only `HIGH` and `LOW`.
+* `LIGHTSENSOR_PIN`
+    * This is the data pin for the light sensor. It needs to be on an analog port, as the light sensor measures the amount of light.
+* `RELAY_PIN`
+    * This is the data pin for the relay. The relay's data pin is an `HIGH` `LOW` measurement, therefor and digital port is the best choice for it.
+* `DELAY`
+    * The delay is an measurement in ms which decides the interval the sensors shall read in. So for example when it is 50ms the sensors will read data each 50 ms.
+* `SEND_DATA_TIMER`
+    * This variable is used to define how long it takes before the Arduino shall send data to Amazon. This variable needs to be higher than `DELAY´ and it will be rounded down to the closest `DELAY`. By this we mean if the `SEND_DATA_TIMER` is 999 and the `DELAY` is 50, then the `SEND_DATA_TIMER` will be rounded down to 950.
+* `MOTION_DETECT_MIN`
+    * This is the variable which defines the percentage of motion there should be at minimum detected before it sends there is motion to Amazon. So if the `DELAY` and `SEND_DATA_TIMER` is on default it would mean that there will be 20 readings on the motion sensor before it sends to Amazon. If the value of the `MOTION_DETECT_MIN` then is 50, then 10 of the readings needs to have detected a motion before it says to Amazon that there have been detected a motion. This is done for eliminating false readings and 10 percentage should cover almost all false readings. 
