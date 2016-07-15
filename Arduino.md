@@ -161,7 +161,7 @@ If any of the setup fails it will be stuck in an infinite loop.
     }
 <br>
 <br>
-The next part of the code is used to connect to the thing shadow. It reads the data from the [config file](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh) and connects to the shadow of the thing in the config file. After it has connected to the shadow, it will make an listener for the [shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). When any data is posted to the shadow delta, it will execute the [delta_callback function](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#delta_callback-function). In this part of the code it will also go into an infinite loop if any of them fails.
+The next part of the code is used to connect to the thing shadow. It reads the data from the [config file](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh) and connects to the shadow of the thing in the config file. After it has connected to the shadow, it will make an listener for the [shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). When any data is posted to the shadow delta, it will execute the [delta_callback function](#delta_callback-function). In this part of the code it will also go into an infinite loop if any of them fails.
 
     if(myClient.shadow_init(AWS_IOT_MY_THING_NAME) !=0){
         while(true);
@@ -171,3 +171,4 @@ The next part of the code is used to connect to the thing shadow. It reads the d
     }
 
 #### Delta_callback function
+The delta callback function is executed each time there is an update to the [thing shadow delta]((https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta)).
