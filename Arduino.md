@@ -170,7 +170,7 @@ The next [part of the code](https://github.com/uruloke/Automatica/blob/master/Ar
         while(true); 
     }
 
-#### [Delta_callback function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L89-L115) NOT DONE!
+#### [Delta_callback function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L89-L115)
 The delta callback function is executed each time there is an update to the [thing shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). <br>
 In this function is will read if the delta says the [desired](https://github.com/uruloke/Automatica/wiki/Thing-shadow#desired) value is not fulfilled for the relay. If the desired value is incorrect, then it will turn on/off the relay and send the new value of the relay to the [reported object](https://github.com/uruloke/Automatica/wiki/Thing-shadow#reported) of the shadow.
 
@@ -207,4 +207,31 @@ The second line calculates the average light. It does this by simply using the t
     int motionDetected = motionDetectionTemp >= MOTION_DETECT_MIN; //Check if MOTION_DETECT_MIN is met.
     lightSensorTemp /= SEND_DATA_TIMER; //Calculates the average light over the given SEND_DATA_Timer time.
 <br>
-bla bla
+The next [following lines](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L156-L164) creates the JSON array with the new reported values which has to be stored in the Amazon. This is also the JSON array there will be posted to Amazon later in the code. When the JSON array has been completed it stores the JSON array in an char array, as the Amazon function for sending data requires it to be an char array. That part is done by these lines of [code](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L166-L168).
+
+    //Creates the JSON object.
+    StaticJsonBuffer<100> jsonBuffer;
+    JsonObject& root = jsonBuffer.createObject();
+    JsonObject& state = root.createNestedObject("state");
+    JsonObject& reported = state.createNestedObject("reported");
+    JsonObject& lightSensor = reported.createNestedObject("LightSensor");
+    JsonObject& motionSensor = reported.createNestedObject("MotionSensor");
+    lightSensor.set("Value", lightSensorTemp);
+    motionSensor.set("Value", motionDetected);
+    //Creates the JSON buffer
+    char buffer[root.measureLength() + 1];
+    root.printTo(buffer, sizeof(buffer));
+<br>
+The next [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L170-L171) are the code which sends the data to the Amazon shadow. It uses the char array creates before for sending and the Thing name for knowing where to send the data to. 
+
+    myClient.shadow_update(AWS_IOT_MY_THING_NAME, buffer, sizeof(buffer), NULL, 5);
+<br>
+The following [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L173-L174) is the yield function for Amazon. This function empties the Amazon buffer storage and runs all the commands associated with the data received from Amazon IoT. In our case the data which we are receiving is only the delta shadow. So each time the yield command is run, it will check the buffer for any new message from the delta shadow, and if there is a new message it will run the [`delta_callback` function](#delta_callback-function-)
+
+    myClient.yield();
+<br>
+The last [lines of codes](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L176-L179) resets all the temporary variables, so the process can repeat with no problems. To read more about what the different temporary variables do, check [here](#temporary-values).
+
+    lightSensorTemp = 0;
+    motionDetectionTemp = 0;
+    loopCounter = 0;
