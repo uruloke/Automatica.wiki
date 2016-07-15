@@ -197,6 +197,12 @@ When it is done with updating the temporary values it will tick the loop counter
 
 ##### [Data sending](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L144-L179)
 If the [`loopCounter`](#temporary-values) is high enough so the [if statement](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L139-L142) is not fulfilled, the code will go into the data sending part. The [`loopCounter`](#temporary-values) is counting 1 up for each loop, and when it hit's the amount needed to satisfy [`SEND_DATA_TIMER`](#device-pin-and-configurations) the processing and sending of the data to Amazon will be executed.
+<br>
+<br>
+<br>
+The following [two lines](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L152-L154) are calculating the values which we are sending to Amazon. <br>
+The first line calculates if the motion sensor has detected motion more times than the required minimum which are defined by [`MOTION_DETECT_MIN`](#device-pin-and-configurations). <br>
+The second line calculates the average light. It does this by simply using the temporary light sensor storage and divice it by the number of readings.
 
     int motionDetected = motionDetectionTemp >= MOTION_DETECT_MIN; //Check if MOTION_DETECT_MIN is met.
     lightSensorTemp /= SEND_DATA_TIMER; //Calculates the average light over the given SEND_DATA_Timer time.
