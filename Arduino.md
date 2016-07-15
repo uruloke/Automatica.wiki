@@ -57,7 +57,7 @@ These are the settings we need to adjust so it matches our own settings. can als
 They are really self explanatory, so there is no need to tell what the different variables are. <br>
 When you press the `connect a device` button on Amazon IoT when you have selected a Thing, there will be a step by step guide and when you are done with the guide it will give you an copy/paste text to put into the config file.
 
-### Automatica.ino
+### [Automatica.ino](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino)
 This is the file where all the code for the Arduino sketch (when saying sketch it refers to the Arduino code as whole) is. This code is sending the data to Amazon IoT and read the data from the sensors connected to the Arduino. <br>
 You can find the whole source code [here](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino). <br>
 
@@ -81,7 +81,7 @@ The sketch needs 3 files for working, these 3 files are
 
 
 
-#### Device pin and configurations
+#### [Device pin and configurations](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L29-L40)
 In the start of the sketch we have a list of variables which can be configured so it matches how your setup is.
 
     const int MOTION_PIN = 2;
@@ -93,22 +93,22 @@ In the start of the sketch we have a list of variables which can be configured s
 
 They have all been set with a default value, but this might need to be changed so it matches your setup.
 
-* `MOTION_PIN`
+* [`MOTION_PIN`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L34)
     * This is the data pin for the motion sensor. It can use an digital port as it measures only `HIGH` and `LOW`.
-* `LIGHTSENSOR_PIN`
+* [`LIGHTSENSOR_PIN`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L35)
     * This is the data pin for the light sensor. It needs to be on an analog port, as the light sensor measures the amount of light.
-* `RELAY_PIN`
+* [`RELAY_PIN`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L36)
     * This is the data pin for the relay. The relay's data pin is an `HIGH` `LOW` measurement, therefor and digital port is the best choice for it.
-* `DELAY`
+* [`DELAY`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L38)
     * The delay is an measurement in ms which decides the interval the sensors shall read in. So for example when it is 50ms the sensors will read data each 50 ms.
-* `SEND_DATA_TIMER`
+* [`SEND_DATA_TIMER`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L39)
     * This variable is used to define how long it takes before the Arduino shall send data to Amazon. This variable needs to be higher than `DELAY´ and it will be rounded down to the closest `DELAY`. By this we mean if the `SEND_DATA_TIMER` is 999 and the `DELAY` is 50, then the `SEND_DATA_TIMER` will be rounded down to 950.
-* `MOTION_DETECT_MIN`
+* [`MOTION_DETECT_MIN`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L40)
     * This is the variable which defines the percentage of motion there should be at minimum detected before it sends there is motion to Amazon. So if the `DELAY` and `SEND_DATA_TIMER` is on default it would mean that there will be 20 readings on the motion sensor before it sends to Amazon. If the value of the `MOTION_DETECT_MIN` then is 50, then 10 of the readings needs to have detected a motion before it says to Amazon that there have been detected a motion. This is done for eliminating false readings and 10 percentage should cover almost all false readings. 
 
 
 
-#### Temporary values
+#### [Temporary values](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L42-L49)
 In the sketch we have some temporary values, these are made for storing some data from the loop in which we need when sending data to Amazon.
 
     int lightSensorTemp = 0;
@@ -117,37 +117,37 @@ In the sketch we have some temporary values, these are made for storing some dat
 
 These default values shall not be tempered with as it will likely result in false data being send to Amazon.
 
-* `lightSensorTemp`
+* [`lightSensorTemp`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L47)
     * This value stores the light sensor value on each loop. It will add the current light sensor value to this variable and when it is time for sending data to Amazon it will calculate the average of the light sensor value and send that instead. By doing this we eliminate sudden outburst of light or something blocking the light shortly. 
-* `motionDetectionTemp`
+* [`motionDetectionTemp`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L48)
     * This value ticks one up for each time the motion sensor detects a motion. This is used together with [`MOTION_DETECT_MIN`](#device-pin-and-configurations), and the temporary value is reset each time data is send to Amazon. The reason for storing this value is so we can calculate if a percentage of the time there has been detected some motion. 
-* `loopCounter`
+* [`loopCounter`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L49)
     * This is fairly simple. This one ticks one up for each round and is reset when data is being send to Amazon. This is only needed for finding out how much time has gone, so we know when it is time to send data to Amazon.
 
-#### Setup function
+#### [Setup function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L52-L87)
 In the setup function there are some different things going on. Firstly the sensors are pin mode is being set and secondly the connection to Amazon is being made. There is also being calculated some values from the settings.
 <br>
 <br>
 <br>
-These 3 lines are defining our 2 sensors and turning off the relay at the start. This is needed as the relay is turned on when it is `LOW` and therefor we start by turning it off by setting it to `HIGH`.
+[These 3 lines](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L53-L55) are defining our 2 sensors and turning off the relay at the start. This is needed as the relay is turned on when it is `LOW` and therefor we start by turning it off by setting it to `HIGH`.
 
     pinMode(MOTION_PIN, INPUT_PULLUP); //Init the motion sensor as a pullup resistor.
     pinMode(RELAY_PIN, OUTPUT); //Init the relay.
     digitalWrite(RELAY_PIN,HIGH); //Turn off the relay.
 <br>
 <br>
-This is the part which calculates the settings to values needed in the loop.
+[This](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L56-L57) is the part which calculates the settings to values needed in the loop.
 
     SEND_DATA_TIMER /= DELAY; //Translates SEND_DATA_TIMER in ms to number of rounds of delay.
     MOTION_DETECT_MIN = SEND_DATA_TIMER/MOTION_DETECT_MIN; //Translates percentage to rounds.
 
-* `SEND_DATA_TIMER`
+* [`SEND_DATA_TIMER`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L56)
     * The first line will take the time in milliseconds and convert it into number of rounds. When that number of round is then reached it will send the data to Amazon.
-* `MOTION_DETECT_MIN`
+* [`MOTION_DETECT_MIN`](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L57)
     * This will translate the percentage of time the motion sensor has to detect movement into the number of rounds the motion sensor has to detect movement.
 
 <br>
-This part of the code makes all the setup to Amazon. It will use the settings from [`aws_iot_config.h`](#aws_iot_configh) for connecting correctly to Amazon.
+[This part of the code](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L59-L70) makes all the setup to Amazon. It will use the settings from [`aws_iot_config.h`](#aws_iot_configh) for connecting correctly to Amazon.
 If any of the setup fails it will be stuck in an infinite loop.
 
     if((myClient.setup(AWS_IOT_CLIENT_ID)) != 0){
@@ -161,7 +161,7 @@ If any of the setup fails it will be stuck in an infinite loop.
     }
 <br>
 <br>
-The next part of the code is used to connect to the thing shadow. It reads the data from the [config file](#aws_iot_configh) and connects to the shadow of the thing in the config file. After it has connected to the shadow, it will make an listener for the [shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). When any data is posted to the shadow delta, it will execute the [delta_callback function](#delta_callback-function). In this part of the code it will also go into an infinite loop if any of them fails.
+The next [part of the code](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L59-L70) is used to connect to the thing shadow. It reads the data from the [config file](#aws_iot_configh) and connects to the shadow of the thing in the config file. After it has connected to the shadow, it will make an listener for the [shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). When any data is posted to the shadow delta, it will execute the [delta_callback function](#delta_callback-function). In this part of the code it will also go into an infinite loop if any of them fails.
 
     if(myClient.shadow_init(AWS_IOT_MY_THING_NAME) !=0){
         while(true);
