@@ -123,3 +123,40 @@ These default values shall not be tempered with as it will likely result in fals
     * This value ticks one up for each time the motion sensor detects a motion. This is used together with [`MOTION_DETECT_MIN`](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#device-pin-and-configurations), and the temporary value is reset each time data is send to Amazon. The reason for storing this value is so we can calculate if a percentage of the time there has been detected some motion. 
 * `loopCounter`
     * This is fairly simple. This one ticks one up for each round and is reset when data is being send to Amazon. This is only needed for finding out how much time has gone, so we know when it is time to send data to Amazon.
+
+#### Setup function
+In the setup function there are some different things going on. Firstly the sensors are pin mode is being set and secondly the connection to Amazon is being made. There is also being calculated some values from the settings.
+<br>
+<br>
+<br>
+These 3 lines are defining our 2 sensors and turning off the relay at the start. This is needed as the relay is turned on when it is `LOW` and therefor we start by turning it off by setting it to `HIGH`.
+
+    pinMode(MOTION_PIN, INPUT_PULLUP); //Init the motion sensor as a pullup resistor.
+    pinMode(RELAY_PIN, OUTPUT); //Init the relay.
+    digitalWrite(RELAY_PIN,HIGH); //Turn off the relay.
+<br>
+<br>
+This is the part which calculates the settings to values needed in the loop.
+
+    SEND_DATA_TIMER /= DELAY; //Translates SEND_DATA_TIMER in ms to number of rounds of delay.
+    MOTION_DETECT_MIN = SEND_DATA_TIMER/MOTION_DETECT_MIN; //Translates percentage to rounds.
+
+* `SEND_DATA_TIMER`
+    * The first line will take the time in milliseconds and convert it into number of rounds. When that number of round is then reached it will send the data to Amazon.
+* `MOTION_DETECT_MIN`
+    * This will translate the percentage of time the motion sensor has to detect movement into the number of rounds the motion sensor has to detect movement.
+
+<br>
+This part of the code makes all the setup to Amazon. It will use the settings from [`aws_iot_config.h`](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh) for connecting correctly to Amazon.
+
+    if((myClient.setup(AWS_IOT_CLIENT_ID)) != 0){
+        while(true);
+    }
+    if((myClient.config(AWS_IOT_MQTT_HOST, AWS_IOT_MQTT_PORT, AWS_IOT_ROOT_CA_PATH, AWS_IOT_PRIVATE_KEY_PATH, AWS_IOT_CERTIFICATE_PATH)) != 0){
+        while(true);
+    }
+    if((myClient.connect()) != 0){
+        while(true);
+    }
+
+
