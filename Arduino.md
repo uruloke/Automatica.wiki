@@ -63,6 +63,8 @@ You can find the whole source code [here](https://github.com/uruloke/Automatica/
 
 There will be a walkthrough through the whole code of the sketch.
 
+
+
 #### Required files
 The sketch needs 3 files for working, these 3 files are
 
@@ -76,6 +78,8 @@ The sketch needs 3 files for working, these 3 files are
     * The second file `aws_iot_config.h` is the config file which we covered [before](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#aws_iot_configh).
 * `ArduinoJson.h`
     * The third file `ArduinoJson.h` is the JSON library needed to create the data format required by the [thing shadow](https://github.com/uruloke/Automatica/wiki/Thing-shadow).
+
+
 
 #### Device pin and configurations
 In the start of the sketch we have a list of variables which can be configured so it matches how your setup is.
@@ -101,3 +105,21 @@ They have all been set with a default value, but this might need to be changed s
     * This variable is used to define how long it takes before the Arduino shall send data to Amazon. This variable needs to be higher than `DELAY´ and it will be rounded down to the closest `DELAY`. By this we mean if the `SEND_DATA_TIMER` is 999 and the `DELAY` is 50, then the `SEND_DATA_TIMER` will be rounded down to 950.
 * `MOTION_DETECT_MIN`
     * This is the variable which defines the percentage of motion there should be at minimum detected before it sends there is motion to Amazon. So if the `DELAY` and `SEND_DATA_TIMER` is on default it would mean that there will be 20 readings on the motion sensor before it sends to Amazon. If the value of the `MOTION_DETECT_MIN` then is 50, then 10 of the readings needs to have detected a motion before it says to Amazon that there have been detected a motion. This is done for eliminating false readings and 10 percentage should cover almost all false readings. 
+
+
+
+#### Temporary values
+In the sketch we have some temporary values, these are made for storing some data from the loop in which we need when sending data to Amazon.
+
+    int lightSensorTemp = 0;
+    int motionDetectionTemp = 0;
+    int loopCounter = 0;
+
+These default values shall not be tempered with as it will likely result in false data being send to Amazon.
+
+* `lightSensorTemp`
+    * This value stores the light sensor value on each loop. It will add the current light sensor value to this variable and when it is time for sending data to Amazon it will calculate the average of the light sensor value and send that instead. By doing this we eliminate sudden outburst of light or something blocking the light shortly. 
+* `motionDetectionTemp`
+    * This value ticks one up for each time the motion sensor detects a motion. This is used together with [`MOTION_DETECT_MIN`](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#device-pin-and-configurations), and the temporary value is reset each time data is send to Amazon. The reason for storing this value is so we can calculate if a percentage of the time there has been detected some motion. 
+* `loopCounter`
+    * This is fairly simple. This one ticks one up for each round and is reset when data is being send to Amazon. This is only needed for finding out how much time has gone, so we know when it is time to send data to Amazon.
