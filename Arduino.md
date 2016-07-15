@@ -173,7 +173,31 @@ The next [part of the code](https://github.com/uruloke/Automatica/blob/master/Ar
 #### [Delta_callback function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L89-L115)
 The delta callback function is executed each time there is an update to the [thing shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). <br>
 In this function is will read if the delta says the [desired](https://github.com/uruloke/Automatica/wiki/Thing-shadow#desired) value is not fulfilled for the relay. If the desired value is incorrect, then it will turn on/off the relay and send the new value of the relay to the [reported object](https://github.com/uruloke/Automatica/wiki/Thing-shadow#reported) of the shadow.
+<br>
+<br>
+<br>
+The first lines of [code](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L90-L93) is an if-statement, this statement checks if the message is corrupted, and if it is, it cancels the function call.
 
+    if(flag != STATUS_NORMAL) {
+        return;
+    }
+<br>
+The next block of [code](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L95-L100) checks if the value for our relay is in the delta array. If it cannot find out relay in the array, it cancels the function call, but if it finds the relay it binds the new state of the relay to a string.
+
+  char JSON_buf[100]; //bufer
+  if(myClient.getDeltaValueByKey(src, "Power\"1\"state", JSON_buf, 100) != 0){
+    return; 
+  }
+  String json_received = JSON_buf;
+
+The next block of codes check if the received state is false or true, and accordingly to what the new state of the switch is, it will turn on/off the relay and update the shadow reported state of the relay with the new state we just set. The code is almost identical for on and off, therefor we are just showing the code for 1 of the cases, to see the whole code click [here](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L102-L115).
+
+    if(json_received == "false"){
+        digitalWrite(RELAY_PIN,HIGH); //Turn off the relay.
+        String json = "{\"state\":{\"reported\":{\"Power\":{\"1\":{\"state\":false}}}}}";
+        json.toCharArray(JSON_buf, 100);
+        myClient.shadow_update(AWS_IOT_MY_THING_NAME, JSON_buf, strlen(JSON_buf), NULL, 5);
+    }
 
 #### [Loop function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L121-L180)
 The loop is separated in two parts. The part which runs on each loop and the part which runs when [`SEND_DATA_TIMER`](#device-pin-and-configurations) is reached.
@@ -226,7 +250,7 @@ The next [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automa
 
     myClient.shadow_update(AWS_IOT_MY_THING_NAME, buffer, sizeof(buffer), NULL, 5);
 <br>
-The following [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L173-L174) is the yield function for Amazon. This function empties the Amazon buffer storage and runs all the commands associated with the data received from Amazon IoT. In our case the data which we are receiving is only the delta shadow. So each time the yield command is run, it will check the buffer for any new message from the delta shadow, and if there is a new message it will run the [`delta_callback` function](#delta_callback-function)
+The following [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L173-L174) is the yield function for Amazon. This function empties the Amazon buffer storage and runs all the commands associated with the data received from Amazon IoT. In our case the data which we are receiving is only the delta shadow. So each time the yield command is run, it will check the buffer for any new message from the delta shadow, and if there is a new message it will run the [`delta_callback` function](#delta_callback-function).
 
     myClient.yield();
 <br>
