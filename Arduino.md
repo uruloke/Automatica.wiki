@@ -170,17 +170,29 @@ The next part of the code is used to connect to the thing shadow. It reads the d
         while(true); 
     }
 
-#### Delta_callback function
+#### [Delta_callback function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L89-L115)
 The delta callback function is executed each time there is an update to the [thing shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). <br>
 In this function is will read if the delta says the [desired](https://github.com/uruloke/Automatica/wiki/Thing-shadow#desired) value is not fulfilled for the relay. If the desired value is incorrect, then it will turn on/off the relay and send the new value of the relay to the [reported object](https://github.com/uruloke/Automatica/wiki/Thing-shadow#reported) of the shadow.
 
 
-#### Loop function
+#### [Loop function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L121-L180)
 The loop is separated in two parts. The part which runs on each loop and the part which runs when [`SEND_DATA_TIMER`](#device-pin-and-configurations) is reached.
 
-* Sensor reading
-* Data sending
+* [Sensor reading](#sensor-reading)
+* [Data sending](#data-sending)
 
-##### Sensor reading
+##### [Sensor reading](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L122-L142)
+This part of the code will read the values from the sensors on each loop and add those values to their respective [temporary variables](#temporary-values). 
+When it is done with updating the temporary values it will tick the loop counter 1 up so the requirements for getting to the [data sending part](#data-sending) can be fulfilled, if that is not fulfilled it will start the loop over.
 
-##### Data sending
+    if (digitalRead(MOTION_PIN) == LOW) {
+        motionDetectionTemp++;
+    }
+    lightSensorTemp += analogRead(LIGHTSENSOR_PIN);
+    loopCounter++;
+    delay(DELAY); 
+    if (loopCounter < SEND_DATA_TIMER) {
+        return;
+    }
+
+##### [Data sending](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L144-L179)
