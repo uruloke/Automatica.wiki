@@ -148,6 +148,7 @@ This is the part which calculates the settings to values needed in the loop.
 
 <br>
 This part of the code makes all the setup to Amazon. It will use the settings from [`aws_iot_config.h`](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh) for connecting correctly to Amazon.
+If any of the setup fails it will be stuck in an infinite loop.
 
     if((myClient.setup(AWS_IOT_CLIENT_ID)) != 0){
         while(true);
@@ -158,5 +159,15 @@ This part of the code makes all the setup to Amazon. It will use the settings fr
     if((myClient.connect()) != 0){
         while(true);
     }
+<br>
+<br>
+The next part of the code is used to connect to the thing shadow. It reads the data from the [config file](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh) and connects to the shadow of the thing in the config file. After it has connected to the shadow, it will make an listener for the [shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). When any data is posted to the shadow delta, it will execute the [delta_callback function](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#delta_callback-function). In this part of the code it will also go into an infinite loop if any of them fails.
 
+    if(myClient.shadow_init(AWS_IOT_MY_THING_NAME) !=0){
+        while(true);
+    }
+    if(myClient.shadow_register_delta_func(AWS_IOT_MY_THING_NAME, delta_callback) != 0){
+        while(true); 
+    }
 
+#### Delta_callback function
