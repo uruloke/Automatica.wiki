@@ -32,8 +32,8 @@ Whereas in the schematics it's an PIR sensor that goes
 ## Code
 In the code for the project we have two files.
 
-* [`Automatica.ino`](https://github.com/uruloke/Automatica/wiki/_new#automaticaino)
-* [`aws_iot_config.h`](https://github.com/uruloke/Automatica/wiki/_new#aws_iot_configh)
+* [`Automatica.ino`](https://github.com/uruloke/Automatica/wiki/Arduino#automaticaino)
+* [`aws_iot_config.h`](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh)
 
 The first file is where all the magic happens and the second file is just a configuration file.
 
