@@ -75,7 +75,7 @@ The sketch needs 3 files for working, these 3 files are
 * `aws_iot_mqtt.h`
     * The first file `aws_iot_mqtt.h` is the Amazon IoT library which you can download from [here](https://github.com/aws/aws-iot-device-sdk-arduino-yun/blob/master/README.md).
 * `aws_iot_config.h`
-    * The second file `aws_iot_config.h` is the config file which we covered [before](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#aws_iot_configh).
+    * The second file `aws_iot_config.h` is the config file which we covered [before](#aws_iot_configh).
 * `ArduinoJson.h`
     * The third file `ArduinoJson.h` is the JSON library needed to create the data format required by the [thing shadow](https://github.com/uruloke/Automatica/wiki/Thing-shadow).
 
@@ -120,7 +120,7 @@ These default values shall not be tempered with as it will likely result in fals
 * `lightSensorTemp`
     * This value stores the light sensor value on each loop. It will add the current light sensor value to this variable and when it is time for sending data to Amazon it will calculate the average of the light sensor value and send that instead. By doing this we eliminate sudden outburst of light or something blocking the light shortly. 
 * `motionDetectionTemp`
-    * This value ticks one up for each time the motion sensor detects a motion. This is used together with [`MOTION_DETECT_MIN`](https://github.com/uruloke/Automatica/wiki/Arduino/_edit#device-pin-and-configurations), and the temporary value is reset each time data is send to Amazon. The reason for storing this value is so we can calculate if a percentage of the time there has been detected some motion. 
+    * This value ticks one up for each time the motion sensor detects a motion. This is used together with [`MOTION_DETECT_MIN`](#device-pin-and-configurations), and the temporary value is reset each time data is send to Amazon. The reason for storing this value is so we can calculate if a percentage of the time there has been detected some motion. 
 * `loopCounter`
     * This is fairly simple. This one ticks one up for each round and is reset when data is being send to Amazon. This is only needed for finding out how much time has gone, so we know when it is time to send data to Amazon.
 
@@ -147,7 +147,7 @@ This is the part which calculates the settings to values needed in the loop.
     * This will translate the percentage of time the motion sensor has to detect movement into the number of rounds the motion sensor has to detect movement.
 
 <br>
-This part of the code makes all the setup to Amazon. It will use the settings from [`aws_iot_config.h`](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh) for connecting correctly to Amazon.
+This part of the code makes all the setup to Amazon. It will use the settings from [`aws_iot_config.h`](#aws_iot_configh) for connecting correctly to Amazon.
 If any of the setup fails it will be stuck in an infinite loop.
 
     if((myClient.setup(AWS_IOT_CLIENT_ID)) != 0){
@@ -161,7 +161,7 @@ If any of the setup fails it will be stuck in an infinite loop.
     }
 <br>
 <br>
-The next part of the code is used to connect to the thing shadow. It reads the data from the [config file](https://github.com/uruloke/Automatica/wiki/Arduino#aws_iot_configh) and connects to the shadow of the thing in the config file. After it has connected to the shadow, it will make an listener for the [shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). When any data is posted to the shadow delta, it will execute the [delta_callback function](#delta_callback-function). In this part of the code it will also go into an infinite loop if any of them fails.
+The next part of the code is used to connect to the thing shadow. It reads the data from the [config file](#aws_iot_configh) and connects to the shadow of the thing in the config file. After it has connected to the shadow, it will make an listener for the [shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). When any data is posted to the shadow delta, it will execute the [delta_callback function](#delta_callback-function). In this part of the code it will also go into an infinite loop if any of them fails.
 
     if(myClient.shadow_init(AWS_IOT_MY_THING_NAME) !=0){
         while(true);
@@ -171,4 +171,6 @@ The next part of the code is used to connect to the thing shadow. It reads the d
     }
 
 #### Delta_callback function
-The delta callback function is executed each time there is an update to the [thing shadow delta]((https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta)).
+The delta callback function is executed each time there is an update to the [thing shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). <br>
+In this function is will read if the delta says the [desired](https://github.com/uruloke/Automatica/wiki/Thing-shadow#desired) value is not fulfilled for the relay. If the desired value is incorrect, then it will turn on/off the relay and send the new value of the relay to the [reported object](https://github.com/uruloke/Automatica/wiki/Thing-shadow#reported) of the shadow.
+
