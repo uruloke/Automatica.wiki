@@ -170,7 +170,7 @@ The next [part of the code](https://github.com/uruloke/Automatica/blob/master/Ar
         while(true); 
     }
 
-#### [Delta_callback function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L89-L115)
+#### [Delta_callback function](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L89-L115) NOT DONE!
 The delta callback function is executed each time there is an update to the [thing shadow delta](https://github.com/uruloke/Automatica/wiki/Thing-shadow#shadow-delta). <br>
 In this function is will read if the delta says the [desired](https://github.com/uruloke/Automatica/wiki/Thing-shadow#desired) value is not fulfilled for the relay. If the desired value is incorrect, then it will turn on/off the relay and send the new value of the relay to the [reported object](https://github.com/uruloke/Automatica/wiki/Thing-shadow#reported) of the shadow.
 
@@ -196,3 +196,5 @@ When it is done with updating the temporary values it will tick the loop counter
     }
 
 ##### [Data sending](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L144-L179)
+If the [`loopCounter`](#temporary-values) is high enough so the [if statement](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L139-L142) is not fulfilled, the code will go into the data sending part. The [`loopCounter`](#temporary-values) is counting 1 up for each loop, and when it hit's the amount needed to satisfy [`SEND_DATA_TIMER`](#device-pin-and-configurations) the processing and sending of the data to Amazon will be executed.
+
