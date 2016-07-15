@@ -226,7 +226,7 @@ The next [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automa
 
     myClient.shadow_update(AWS_IOT_MY_THING_NAME, buffer, sizeof(buffer), NULL, 5);
 <br>
-The following [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L173-L174) is the yield function for Amazon. This function empties the Amazon buffer storage and runs all the commands associated with the data received from Amazon IoT. In our case the data which we are receiving is only the delta shadow. So each time the yield command is run, it will check the buffer for any new message from the delta shadow, and if there is a new message it will run the [`delta_callback` function](#delta_callback-function-)
+The following [line](https://github.com/uruloke/Automatica/blob/master/Arduino/Automatica/Automatica.ino#L173-L174) is the yield function for Amazon. This function empties the Amazon buffer storage and runs all the commands associated with the data received from Amazon IoT. In our case the data which we are receiving is only the delta shadow. So each time the yield command is run, it will check the buffer for any new message from the delta shadow, and if there is a new message it will run the [`delta_callback` function](#delta_callback-function)
 
     myClient.yield();
 <br>
