@@ -181,4 +181,6 @@ The loop is separated in two parts. The part which runs on each loop and the par
 * Sensor reading
 * Data sending
 
-#####
+##### Sensor reading
+
+##### Data sending
