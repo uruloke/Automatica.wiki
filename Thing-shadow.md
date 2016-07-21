@@ -1,3 +1,5 @@
+THIS PAGE IS NOT DONE!
+
 The thing shadow is an service from Amazon in the AWS IoT.
 
 The thing shadow gives the power for storing data in the Amazon cloud when you are working with the IoT from Amazon.
